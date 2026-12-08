@@ -48,7 +48,7 @@
     .metric,.player,.stat-row,.game,.panel,.personal-card,.empty,.notice{background:rgba(255,253,247,.68)!important;backdrop-filter:blur(5px);box-shadow:0 5px 16px #28124024}
       /* Personal artwork follows Christophe, independently of his ranking. */
     .player-christophe{position:relative;isolation:isolate;overflow:hidden;background:#fff5da;border-color:#d9b45d;min-height:108px}
-    .player-christophe:before{content:"";position:absolute;z-index:-2;inset:0 120px 0 0;background-image:url('christophe-king-background.png');background-repeat:no-repeat;background-size:auto 193%;background-position:right 31.2%;pointer-events:none}
+    .player-christophe:before{content:"";position:absolute;z-index:-2;inset:0 120px 0 auto;width:250px;background-image:url('christophe-king-background.png');background-repeat:no-repeat;background-size:auto 193%;background-position:right 31.2%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 87%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 87%,transparent);pointer-events:none}
     .player-christophe:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(255,249,231,.96) 0%,rgba(255,249,231,.85) 35%,rgba(255,249,231,.25) 58%,rgba(255,249,231,.12) 74%,rgba(255,249,231,.96) 89%);pointer-events:none}
     .player-christophe>.place-wrap,.player-christophe>.perf{position:relative}
     .player-christophe>div:nth-child(2){max-width:64%;min-width:0}
@@ -57,7 +57,7 @@
     .player-christophe .player-comment{color:#4e5437}
     @media(max-width:640px){
       .player-christophe{min-height:116px}
-      .player-christophe:before{right:0;background-position:right 31.2%;opacity:1}
+      .player-christophe:before{right:0;width:240px}
       .player-christophe:after{background:linear-gradient(90deg,#fff9e7f5 0%,#fff9e7dc 36%,#fff9e74d 60%,#fff9e7b8 100%)}
       .player-christophe>div:nth-child(2){max-width:none}.player-christophe .player-comment{background:transparent;border-radius:5px;padding:3px 4px;margin-left:-4px}.player-christophe .perf{background:transparent;border-radius:9px;padding:5px 3px}
     }
@@ -297,6 +297,35 @@
 .cup-table,.cup-table.revealed{display:block;height:340px;border-radius:22px;border:1px solid #ffffff17;outline:0;padding:0;background:radial-gradient(ellipse at 45% 35%,#585d5a,#353b39 70%,#272e2c);box-shadow:inset 0 0 60px #10181680,0 8px 24px #061d1b40;perspective:100000px}.cup-table:after{content:'';inset:0;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.3' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}.cup-panel{--die:60px}.cup-slot,.cup-toss{position:absolute;left:calc(50% + var(--dx));top:calc(48% + var(--dy));width:var(--die);height:var(--die);margin:calc(var(--die)/-2) 0 0 calc(var(--die)/-2);filter:drop-shadow(5px 14px 4px #101612b3);z-index:calc(var(--i) + 1)}.cup-slot .cup-die,.cup-slot:nth-child(even) .cup-die{transform:rotateX(-1.5deg) rotateY(1deg) rotateZ(var(--rz));transform-style:preserve-3d}.die-face{border-radius:10px;border-width:1px;box-shadow:inset 0 0 4px #ffffff33}.face-4{background:var(--dice-face);box-shadow:inset 0 0 5px #ffffff55}.cup-paco{display:block;padding:1px;color:var(--dice-pip);filter:drop-shadow(0 1px 0 #ffffff20)}.cup-paco svg{display:block;width:100%;height:100%}.cup-toss{--die:60px}.cup-toss .cup-pip,.cup-pip{width:11px;height:11px}.cup-toss .die-face,.die-face{padding:8px}.cup-toss .cup-die{animation-name:scatter-spin}.leather-cup{background:repeating-linear-gradient(0deg,#ffffff0b 0 1px,transparent 1px 6px),linear-gradient(95deg,var(--dice-shade),var(--dice-face) 50%,var(--dice-shade));border-color:var(--dice-face)}.leather-cup:before{background:radial-gradient(ellipse,var(--dice-shade) 52%,var(--dice-face) 59%,var(--dice-shade) 72%)}.leather-cup span{color:var(--dice-pip);opacity:.45}@keyframes scatter-spin{0%{transform:rotateX(200deg) rotateY(-240deg) rotateZ(-80deg)}42%{transform:rotateX(620deg) rotateY(260deg) rotateZ(80deg)}72%{transform:rotateX(680deg) rotateY(360deg) rotateZ(var(--rz))}100%{transform:rotateX(718.5deg) rotateY(361deg) rotateZ(var(--rz))}}@media(max-width:480px){.cup-panel{--die:56px}.cup-table,.cup-table.revealed{height:320px}.cup-slot,.cup-toss{left:calc(50% + var(--dx));top:calc(48% + var(--dy))}.cup-toss{--die:56px}.cup-toss .die-face,.die-face{padding:8px}.cup-toss .cup-pip,.cup-pip{width:10px;height:10px}}
 </style>
 <style>.engraved-cup{display:block;width:240px;max-width:80%;height:auto;max-height:270px;object-fit:contain;filter:drop-shadow(5px 8px 8px #08191477);user-select:none}.cup-hidden{gap:10px}.cup-colors{gap:10px}@media(max-width:380px){.cup-colors{gap:8px}.cup-swatch{width:29px;height:29px}}</style>
+<style>
+  @media (max-width:640px) {
+    .ranking .player[class*="player-"] :is(.player-name,.player-meta,.player-comment,.perf b,.perf small,.rank-trend,.score-trend) {
+      text-shadow:0 0 2px #fff9ed,0 0 5px #fff9edcc;
+    }
+    .ranking .player .player-name {font-size:16px;line-height:1.25}
+    .ranking .player .player-meta {font-size:12px;line-height:1.35}
+    .ranking .player .player-comment {font-size:13px;line-height:1.4}
+    .ranking .player .perf small,
+    .ranking .player .rank-trend,
+    .ranking .player .score-trend {font-size:11px;line-height:1.3}
+    .ranking .player .perf small {color:#36434a}
+    .ranking .player .rank-trend.up,.ranking .player .score-trend.up {color:#126140}
+    .ranking .player .rank-trend.down,.ranking .player .score-trend.down {color:#9d2c24}
+  }
+</style>
+<style>
+  .rank-history{margin-top:14px;color:#176b54}
+  .rank-history output{display:block;color:#273d35;font-size:13px;font-weight:800}
+  .rank-plot{position:relative;margin-top:8px}
+  .rank-plot svg{display:block;width:100%;height:auto;overflow:visible}
+  .rank-plot text{fill:#4b6259;font-size:14px}
+  .rank-plot line{stroke:#cad8d0;stroke-dasharray:3 4}
+  .rank-plot .rank-crosshair{stroke:#176b54}
+  .rank-line{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+  .rank-plot input{position:absolute;inset:0 2.1% 0 6.4%;width:91.5%;height:100%;margin:0;opacity:0;cursor:crosshair}
+  .rank-plot:focus-within{outline:2px solid #176b54;outline-offset:3px;border-radius:4px}
+  .rank-axis{display:flex;justify-content:space-between;margin-left:6.4%;color:#4b6259;font-size:12px}
+</style>
 </head>
 <body><div class="shell">
   <header><div class="brand"><div class="brand-copy"><img class="brand-wordmark" src="perudo-master-wordmark.png" alt="Perudo Master"><p id="seasonMood">Le classement de la bande, entre bluff et légende.</p></div></div><div class="toolbar"><div class="season-pill" id="seasonName">Saison 2026</div><button class="tool" id="authButton" onclick="openLogin()">Se connecter</button></div></header>
@@ -344,7 +373,7 @@
     <section class="hero"><h2>La gazette du lundi</h2><p><strong>Les nouvelles de la table.</strong> ${weeklySummary(s)}</p><img class="hero-badge" src="perudo-master-logo.png" alt="Logo Perudo Classement"></section>
     <section class="summary"><div class="metric"><b>${s.games.length}</b><span>parties jouées</span></div><div class="metric"><b>${s.players.length}</b><span>joueurs inscrits</span></div><div class="metric"><b>${requiredGames}</b><span>minimum pour être classé</span></div></section>
     <div class="section-head"><div><h3>Classement officiel</h3><p class="sub">Au moins 5 parties et 25 % des parties de la saison</p></div>${canEdit?'<button class="button" onclick="openGame()">+ Ajouter une partie</button>':''}</div>
-    ${official.length?`<div class="ranking">${official.map((p,i)=>playerHtml(p,i+1,requiredGames)).join('')}</div>`:`<div class="empty">Le classement officiel apparaîtra quand un joueur aura joué au moins 5 parties et 25 % des parties de la saison.</div>`}
+    ${official.length?`<div class="ranking">${official.map((p,i)=>playerHtml(p,i+1,requiredGames,official.length)).join('')}</div>`:`<div class="empty">Le classement officiel apparaîtra quand un joueur aura joué au moins 5 parties et 25 % des parties de la saison.</div>`}
     ${standby.length?`<div class="section-head"><div><h3>En stand-by</h3><p class="sub">Leurs résultats sont conservés, mais ils restent hors du classement officiel tant qu’ils n’ont pas atteint le seuil de participation.</p></div></div><div class="ranking">${standby.map(p=>playerHtml(p,'•',requiredGames)).join('')}</div>`:''}
   `; }
   function standingsFor(season,games){ const requiredGames=minimumGamesForRanking(games.length); return sortedPlayers({...season,games}).filter(p=>p.games>=requiredGames); }
@@ -403,35 +432,56 @@
       'Même quand ça tourne mal, Christophe transforme la partie en beurre noisette : du grand art.'
     ];
     const alexandre=[
-      'Alexandre poursuit vaillamment sa quête du classement… par le bas.',
-      'Alexandre a une bonne lecture du jeu. Il tient juste le livre à l’envers.',
-      'Une performance qui prouve qu’Alexandre n’a peur d’aucun défi, surtout du dernier.',
-      'Alexandre laisse généreusement les sommets aux autres joueurs.',
-      'Le gobelet d’Alexandre a demandé un débriefing après cette soirée.',
-      'Alexandre joue un Perudo très audacieux : personne ne sait où cela mène.',
-      'Les dés d’Alexandre sont encore en période d’essai.',
-      'Alexandre entretient le suspense : impossible de savoir ce qui arrivera, sauf peut-être le pire.',
-      'Alexandre dit « j’ai une stratégie ». C’est généralement son bluff le plus convaincant.',
-      'Alexandre est le héros discret de la soirée : très discret dans le classement.',
-      'Alexandre a encore prouvé qu’il existe une place pour chacun… surtout derrière les autres.',
-      'Le niveau d’Alexandre est si bas que les dés ont demandé une lampe torche.',
-      'Alexandre ne collectionne pas les victoires : il collectionne les leçons d’humilité.',
-      'Face à Alexandre, même le dernier se sent soudain très confiant.',
-      'Alexandre transforme chaque partie en tutoriel : “comment laisser gagner les copains”.',
-      'On dit qu’Alexandre bluffe. Pour l’instant, c’est surtout son classement qui bluffe.',
-      'Alexandre vise la régularité : être nul avec une belle constance, c’est un talent.',
-      'Les dés d’Alexandre ont un projet commun : éviter les bonnes décisions.',
-      'Alexandre est tellement généreux qu’il offre les premières places sans même les essayer.',
-      'Même quand Alexandre gagne une manche, la table vérifie si ce n’était pas une erreur de saisie.',
-      'Alexandre a trouvé sa spécialité : rendre les autres joueurs meilleurs, par comparaison.',
-      'Alexandre a un plan en trois étapes. La première consiste à oublier les deux autres.',
-      'Le gobelet d’Alexandre est retourné tout seul : il ne voulait pas voir la suite.',
-      'Alexandre pourrait perdre une partie de démonstration contre la notice.',
-      'Quand Alexandre gagne, les probabilités déposent une réclamation.',
-      'Alexandre annonce ses bluffs avec la discrétion d’un camion qui recule.',
-      'Alexandre a consulté un coach. Le coach lui a conseillé de tenir les scores.',
-      'Alexandre bluffe comme il beurre ses tartines : il en met tellement que ça finit par se voir.',
-      'Même sur une tartine, le bluff d’Alexandre ne passe pas. Trop de margarine, pas assez de talent.'
+      'Alexandre a voulu bluffer la table. Même son gobelet l’a dénoncé.',
+      'Alexandre joue le podium à fond. Il a juste retourné le classement.',
+      'Alexandre a annoncé six dés avec l’assurance de quelqu’un qui n’en avait compté aucun.',
+      'Le bluff d’Alexandre était tellement voyant que le dernier arrivé l’avait déjà compris.',
+      'Alexandre a sorti son grand jeu. Trois secondes plus tard, il rangeait ses dés.',
+      'Alexandre a tellement fréquenté le bas du classement qu’on lui a laissé un double des clés.',
+      'La stratégie d’Alexandre tient en deux temps : parler fort, sortir tôt.',
+      'Alexandre a cherché la faille dans le jeu des autres. Elle était sous son gobelet.',
+      'Alexandre était sûr de son coup. C’était le seul à table.',
+      'Alexandre a tellement bien préparé sa revanche que les autres ont déjà réservé la suivante.',
+      'Son meilleur coup ? Avoir fait croire que le suivant serait meilleur.',
+      'Il a joué cartes sur table. Dommage, c’est un jeu de dés.',
+      'Il a mis la pression. Exclusivement sur ses propres dés.',
+      'Son plan était béton. Il a coulé avec.',
+      'Alexandre a fait une remontée spectaculaire. Dans la liste des éliminés.',
+      'Son bluff avait trois témoins et zéro convaincu.',
+      'Il a doublé la mise sur une erreur de calcul.',
+      'La table a demandé un contre-bluff. Alexandre a fourni une preuve à charge.',
+      'Il a tenté de sauver la manche. La manche a refusé son aide.',
+      'Quand Alexandre dit « fais-moi confiance », tout le monde recompte.',
+      'Son gobelet a plus de sang-froid que lui.',
+      'Il a tellement surjoué son bluff que les dés ont demandé un entracte.',
+      'La table a vu son bluff venir avec deux tours d’avance.',
+      'Il a annoncé un brelan. Les dés avaient été prévenus d’autre chose.',
+      'La seule surprise de son bluff, c’est qu’il y croyait.',
+      'Son plan de secours ? Accuser le gobelet.',
+      'Il a mis tout son talent dans l’annonce. Il ne restait rien pour le lancer.',
+      'Alexandre est parti pour un coup historique. Il a surtout abrégé sa partie.',
+      'Le podium était à portée de main. Il a tendu la mauvaise.',
+      'Son bluff était transparent. Même avec un gobelet opaque.',
+      'Il a pris le risque de tout perdre. Au moins, cette prédiction était juste.',
+      'Alexandre a pris le contrôle de la partie pendant son élimination.',
+      'La table a applaudi son audace. Les dés, beaucoup moins.',
+      'Il a relancé avec aplomb. C’était déjà son dernier dé.',
+      'Son coup de poker a fini en démo de Perudo.',
+      'Il voulait mettre les autres dos au mur. Il a pris le mur tout seul.',
+      'Son bluff a fait le tour de la table. Personne n’en a voulu.',
+      'Le gobelet fermé était son dernier avantage.',
+      'Il a joué le tout pour le tout. Le tout est parti très vite.',
+      'Alexandre a gagné le débat. La partie était déjà finie.',
+      'Il attend le bon moment pour se refaire. La saison aussi.',
+      'La table a douté une seconde. De son calcul.',
+      'Il a tenté le bluff du siècle. Démonté en une demi-seconde.',
+      'Il a calculé ses chances. Il aurait dû compter ses dés.',
+      'Son meilleur jet, c’était le gobelet en fin de partie.',
+      'Il a changé de tactique. La dernière place a gardé son adresse.',
+      'Alexandre voulait une victoire sans discussion. Il a eu une défaite à l’unanimité.',
+      'La table lui a laissé le bénéfice du doute. Les dés ont encaissé le reste.',
+      'Son annonce était énorme. Son stock de dés, beaucoup moins.',
+      'Le gobelet d’Alexandre a rendu son verdict avant le classement.',
     ];
     if(name==='christophe')return pickComment(christophe,dailyKey);
     if(name==='alexandre')return pickComment(alexandre,dailyKey);
@@ -606,8 +656,50 @@
       'Ni beurre doux ni beurre salé : pour l’instant, surtout du beurre de suspense.'
     ],key);
   }
+  const rankingCommentBank = {
+    leader: {
+      openings: ["Tout le monde vise la première place","La tête du classement attire les regards","La couronne est bien en vue","Le score donne le ton","Les poursuivants connaissent la cible","Le fauteuil de tête est occupé","Le classement a trouvé son patron","Le sommet est conquis","La première place est au chaud","La table a un score à battre"],
+      endings: ["derrière, on révise déjà les probabilités","il va falloir assumer le prochain bluff","les autres ont ressorti la calculatrice","la couronne ne vient pas avec une assurance","la revanche est déjà au programme","le gobelet va passer sous surveillance","ça fait un beau mobile pour la prochaine manche","les poursuivants ont arrêté de rigoler","le prochain lancer dira si le trône est solide"]
+    },
+    podium: {
+      openings: ["Le podium est assuré pour l’instant","La couronne est encore à portée de dés","Une médaille se profile","Le sommet paraît proche","Le podium offre une belle vue","Le score fait bonne impression","La table surveille cette remontée","Le classement réserve une place d’honneur","La chasse au premier reste ouverte","La médaille brille déjà"],
+      endings: ["le champagne peut rester au frais","une bonne manche pourrait changer la couleur de la médaille","le premier ferait bien de surveiller ses dés","le gobelet prépare déjà la suite","il reste à trouver le bluff qui fait basculer la table","la couronne se mérite encore","la photo du podium attendra le dernier lancer","les poursuivants ne sont pas venus pour décorer","une petite série suffirait à relancer la bagarre"]
+    },
+    middle: {
+      openings: ["Le milieu du classement est bien gardé","Le podium demande encore du travail","La place est confortable","Le classement laisse de la marge","La saison peut encore basculer","Le score tient la route","Le peloton avance","La table attend le prochain coup","Le classement laisse le suspense entier","La prochaine manche peut changer la donne"],
+      endings: ["c’est pratique pour observer les fanfarons devant","la zone de confort ne rapporte aucun bonus","il manque un coup qui fasse lever les sourcils","une victoire ferait un excellent déménagement","le gobelet demande un peu plus d’ambition","les autres n’attendront pas la fin de la réflexion","la prochaine annonce vaut mieux qu’un discours","c’est le moment de secouer un peu les dés","personne n’a breveté cette place"]
+    },
+    bottom: {
+      openings: ["Le podium paraît loin","Le bas du classement est bien fréquenté","Le score a besoin d’un coup de pouce","La dernière place est en vue","Le classement ne fait pas de cadeau","La remontée s’annonce sportive","Le bas du tableau offre de la place","Les poursuivants se font rares","Le score attend un déclic","Il reste du chemin jusqu’au podium"],
+      endings: ["le gobelet envisage une mise à jour","il va falloir bluffer les adversaires cette fois","la bonne nouvelle, c’est qu’il y a de la place au-dessus","même une petite remontée mérite son annonce","le prochain lancer a une mission de sauvetage","la table accepte encore les retours inattendus","les excuses ont déjà épuisé leur budget","le gobelet attend mieux qu’un discours de motivation","la revanche ferait une excellente première étape"]
+    },
+    pending: {
+      openings: ["La qualification est encore en cours","Le classement officiel attend encore","Le seuil est toujours à franchir","La place officielle reste à décrocher","Le dossier de qualification est ouvert","Le compteur de parties tourne","Le podium attendra la qualification","Le classement garde une place en réserve","La saison se construit partie après partie","Le score attend son entrée officielle"],
+      endings: ["chaque partie rapproche du verdict","le gobelet n’a pas fini sa période d’essai","la table attend de voir si le bluff tient la distance","le meilleur argument reste de venir jouer","les dés ont encore quelques auditions à faire","inutile de commander la médaille tout de suite","le tableau officiel ne se laisse pas impressionner par les promesses","il reste à faire parler le compteur","les pronostics peuvent encore attendre"]
+    },
+    christophe: {
+      openings: ["Christophe donne une leçon de sang-froid","La table retrouve le maître du bluff","Christophe a le sens du bon moment","Son calme vaut déjà une victoire","Christophe impose son rythme","Les annonces de Christophe font réfléchir","Christophe maîtrise l’art de faire douter","La table écoute quand Christophe annonce","Christophe joue chaque dé avec précision","Le roi du Perudo sait faire durer le suspense"],
+      endings: ["les autres feraient bien de prendre des notes","chaque annonce rappelle pourquoi on l’écoute","il suffit d’un lancer pour retourner la table","le gobelet est entre de bonnes mains","son prochain coup mérite toute l’attention","les adversaires connaissent la qualité du défi","les probabilités ont trouvé un digne interprète","ce sens du jeu ne s’apprend pas en une soirée","la table peut profiter de la démonstration"]
+    }
+  };
+
+  function rankingComment(p, place, total){
+    const name=p.name.trim().toLocaleLowerCase('fr');
+    if(name==='alexandre')return playerComment(p.id);
+    let category='middle';
+    if(name==='christophe')category='christophe';
+    else if(typeof place!=='number')category='pending';
+    else if(place===1)category='leader';
+    else if(place===total)category='bottom';
+    else if(place<=3)category='podium';
+    else if(place>total*0.75)category='bottom';
+    const {openings,endings}=rankingCommentBank[category];
+    const phrases=openings.flatMap(opening=>endings.map(ending=>opening+' : '+ending+'.'));
+    return pickComment(phrases,[p.id,activeSeason().id,place,category,new Date().toISOString().slice(0,10)].join('-'));
+  }
+
   function rankAnimal(place){const animals=['🦁','🐺','🐯','🦅','🦊','🐻','🦡','🐿️','🐇','🐭','🐣','🦋'];return typeof place==='number'?animals[Math.min(place-1,animals.length-1)]:'🎲';}
-  function playerHtml(p,place,minimumGames=5){ const trend=evolutionFor(p);const rankLabel=!trend?'':trend.rankMove===null?'Nouveau':trend.rankMove>0?`▲ ${trend.rankMove}`:trend.rankMove<0?`▼ ${Math.abs(trend.rankMove)}`:'—';const rankClass=!trend?'flat':trend.rankMove===null?'up':trend.rankMove>0?'up':trend.rankMove<0?'down':'flat';const scoreLabel=!trend?'':`${trend.scoreMove>0?'+':''}${trend.scoreMove.toFixed(1)}`;const scoreClass=!trend?'flat':trend.scoreMove>0?'up':trend.scoreMove<0?'down':'flat';const playerStyle=p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();return `<article class="player clickable${playerStyle==='christophe'?' player-christophe':playerStyle==='jeremy'?' player-jeremy':playerStyle==='vero'?' player-vero':playerStyle==='doniphan'?' player-doniphan':playerStyle==='alexandre'?' player-alexandre':playerStyle==='johan'?' player-johan':playerStyle==='anthony'?' player-anthony':playerStyle==='marie'?' player-marie':playerStyle==='hassan'?' player-hassan':playerStyle==='nicolas'?' player-nicolas':playerStyle==='guillaume'?' player-guillaume':playerStyle==='helene'?' player-helene':playerStyle==='zidane'?' player-zidane':' '}" onclick="openPlayerStats('${p.id}')"><div class="place-wrap"><div class="place">${place}</div>${trend?`<span class="rank-trend ${rankClass}">${rankLabel}</span>`:''}</div><div><div class="player-name">${rankAnimal(place)} ${esc(p.name)}</div><div class="player-meta">${p.games} partie${p.games>1?'s':''}${p.games<minimumGames?` · stand-by · encore ${minimumGames-p.games} partie${minimumGames-p.games>1?'s':''} avant le seuil`:''}</div><div class="player-comment">${esc(playerComment(p.id))}</div></div><div class="perf"><b>${p.score.toFixed(1)}</b><small>PERF / 100</small>${trend?`<div class="score-trend ${scoreClass}">${scoreLabel}</div>`:''}</div></article>`; }
+  function playerHtml(p,place,minimumGames=5,total=0){ const trend=evolutionFor(p);const rankLabel=!trend?'':trend.rankMove===null?'Nouveau':trend.rankMove>0?`▲ ${trend.rankMove}`:trend.rankMove<0?`▼ ${Math.abs(trend.rankMove)}`:'—';const rankClass=!trend?'flat':trend.rankMove===null?'up':trend.rankMove>0?'up':trend.rankMove<0?'down':'flat';const scoreLabel=!trend?'':`${trend.scoreMove>0?'+':''}${trend.scoreMove.toFixed(1)}`;const scoreClass=!trend?'flat':trend.scoreMove>0?'up':trend.scoreMove<0?'down':'flat';const playerStyle=p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();return `<article class="player clickable${playerStyle==='christophe'?' player-christophe':playerStyle==='jeremy'?' player-jeremy':playerStyle==='vero'?' player-vero':playerStyle==='doniphan'?' player-doniphan':playerStyle==='alexandre'?' player-alexandre':playerStyle==='johan'?' player-johan':playerStyle==='anthony'?' player-anthony':playerStyle==='marie'?' player-marie':playerStyle==='hassan'?' player-hassan':playerStyle==='nicolas'?' player-nicolas':playerStyle==='guillaume'?' player-guillaume':playerStyle==='helene'?' player-helene':playerStyle==='zidane'?' player-zidane':' '}" onclick="openPlayerStats('${p.id}')"><div class="place-wrap"><div class="place">${place}</div>${trend?`<span class="rank-trend ${rankClass}">${rankLabel}</span>`:''}</div><div><div class="player-name">${rankAnimal(place)} ${esc(p.name)}</div><div class="player-meta">${p.games} partie${p.games>1?'s':''}${p.games<minimumGames?` · stand-by · encore ${minimumGames-p.games} partie${minimumGames-p.games>1?'s':''} avant le seuil`:''}</div><div class="player-comment">${esc(rankingComment(p,place,total))}</div></div><div class="perf"><b>${p.score.toFixed(1)}</b><small>PERF / 100</small>${trend?`<div class="score-trend ${scoreClass}">${scoreLabel}</div>`:''}</div></article>`; }
   function allGames(){ return data.seasons.flatMap(s=>s.games); }
   function allPlayers(){ const known=new Map();data.seasons.forEach(s=>s.players.forEach(p=>known.set(p.id,p)));return [...known.values()]; }
   function playerStats(id,games){ const played=games.filter(g=>g.ranks.includes(id));const wins=played.filter(g=>g.ranks.indexOf(id)===0).length;const seconds=played.filter(g=>g.ranks.indexOf(id)===1).length;const lasts=played.filter(g=>g.ranks.indexOf(id)===g.ranks.length-1).length;const perfects=played.filter(g=>g.perfectWin&&g.ranks.indexOf(id)===0).length;const chronological=[...played].sort((a,b)=>new Date(a.date)-new Date(b.date));let currentWins=0,currentLasts=0,bestWinStreak=0,bestLastStreak=0;for(const game of chronological){if(game.ranks.indexOf(id)===0){currentWins++;bestWinStreak=Math.max(bestWinStreak,currentWins);}else currentWins=0;if(game.ranks.indexOf(id)===game.ranks.length-1){currentLasts++;bestLastStreak=Math.max(bestLastStreak,currentLasts);}else currentLasts=0;}return {games:played.length,wins,seconds,lasts,perfects,bestWinStreak,bestLastStreak,winRate:played.length?wins/played.length*100:0}; }
@@ -617,7 +709,75 @@
   function seasonRecapComment(player,place){const name=player.name.toLocaleLowerCase('fr');if(name==='christophe')return 'Le maître absolu a encore marqué l’histoire du Perudo.';if(name==='alexandre')return place===0?'Alexandre champion : les dés demandent une contre-expertise.':'Alexandre a participé avec une régularité qui force la compassion.';if(place===0)return 'Champion de la saison : le gobelet peut aller au musée.';if(place===1)return 'Vice-champion, à un grand bluff de la couronne.';return 'Podium validé : une saison très solide.';}
   function openSeasonRecap(id){const season=data.seasons.find(s=>s.id===id);if(!season)return;if(!season.games.length)return alert('Il faut au moins une partie pour fabriquer le bilan.');const ranked=sortedPlayers(season),stats=ranked.map(p=>({...p,...playerStats(p.id,season.games)}));const leader=field=>[...stats].sort((a,b)=>b[field]-a[field]||b.games-a.games||a.name.localeCompare(b.name))[0];const award=(title,player,detail)=>`<div class="award"><div class="award-title">${title}</div><b>${esc(player.name)}</b><span>${detail}</span></div>`;const podium=[1,0,2].map(place=>ranked[place]?`<div class="podium-place ${place===0?'first':''}"><div class="medal">${place===0?'1er':place===1?'2e':'3e'}</div><b>${esc(ranked[place].name)}</b><span>${ranked[place].score.toFixed(1)} PERF</span><p class="recap-comment">${esc(seasonRecapComment(ranked[place],place))}</p></div>`:'').join('');const wins=leader('wins'),seconds=leader('seconds'),lasts=leader('lasts'),perfects=leader('perfects'),games=leader('games'),rate=leader('winRate');showModal(`<div class="recap-hero"><button class="close" onclick="closeModal()">x</button><div>BILAN DE SAISON</div><h2>${esc(season.name)}</h2><p>${season.games.length} parties - ${season.players.length} joueurs - beaucoup de mauvaise foi</p></div><h3>Le podium</h3><div class="podium">${podium}</div><h3>Les titres de la saison</h3><div class="award-grid">${award('Machine a gagner',wins,`${wins.wins} victoire${wins.wins>1?'s':''}`)}${award('Toujours place',seconds,`${seconds.seconds} deuxieme${seconds.seconds>1?'s':''} place${seconds.seconds>1?'s':''}`)}${award('Roi du vol parfait',perfects,perfects.perfects?`${perfects.perfects} vol${perfects.perfects>1?'s':''} parfait${perfects.perfects>1?'s':''}`:'Aucun vol parfait')} ${award('Ami du tapis',lasts,`${lasts.lasts} derniere${lasts.lasts>1?'s':''} place${lasts.lasts>1?'s':''}`)}${award('Pilier de la table',games,`${games.games} partie${games.games>1?'s':''} jouee${games.games>1?'s':''}`)}${award('Meilleur taux de victoire',rate,`${rate.winRate.toFixed(0)}% de victoires`)}</div><div class="modal-actions"><button class="button" onclick="closeModal()">Vive les champions !</button></div>`);}
   function personalCard(title,stats){return `<div class="personal-card"><h4>${title}</h4><dl><dt>Parties jouées</dt><dd>${stats.games}</dd><dt>Victoires</dt><dd>${stats.wins}</dd><dt>🔥 Meilleure série de victoires</dt><dd>${stats.bestWinStreak}</dd><dt>Deuxièmes places</dt><dd>${stats.seconds}</dd><dt>Dernières places</dt><dd>${stats.lasts}</dd><dt>🧊 Pire série de défaites</dt><dd>${stats.bestLastStreak}</dd><dt>🎯 Vols parfaits</dt><dd>${stats.perfects}</dd><dt>Pourcentage de victoires</dt><dd>${stats.winRate.toFixed(1)}%</dd></dl></div>`;}
-  function openPlayerStats(id){const p=allPlayers().find(x=>x.id===id);if(!p)return;const playerStyle=p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase(),seasonStats=playerStats(id,activeSeason().games),lifeStats=playerStats(id,allGames()),perf=performance(p,activeSeason()).score;showModal(`<div class="profile-hero${playerStyle==='christophe'?' profile-hero-christophe':playerStyle==='jeremy'?' profile-hero-jeremy':playerStyle==='vero'?' profile-hero-vero':playerStyle==='doniphan'?' profile-hero-doniphan':playerStyle==='alexandre'?' profile-hero-alexandre':playerStyle==='johan'?' profile-hero-johan':playerStyle==='anthony'?' profile-hero-anthony':playerStyle==='marie'?' profile-hero-marie':playerStyle==='hassan'?' profile-hero-hassan':playerStyle==='nicolas'?' profile-hero-nicolas':playerStyle==='guillaume'?' profile-hero-guillaume':playerStyle==='helene'?' profile-hero-helene':playerStyle==='zidane'?' profile-hero-zidane':' '}"><button class="close" onclick="closeModal()">×</button><div class="profile-head"><div class="profile-avatar">${esc(p.avatar||'🎲')}</div><div><div class="profile-name">${esc(p.name)}</div></div></div><div class="profile-perf"><b>${perf.toFixed(1)}</b><span>PERF / 100<br>cette saison</span></div><div class="profile-quick"><div class="quick-stat"><b>${seasonStats.wins}</b><span>victoires</span></div><div class="quick-stat"><b>${seasonStats.winRate.toFixed(0)}%</b><span>de victoires</span></div><div class="quick-stat"><b>${seasonStats.perfects}</b><span>🎯 parfaits</span></div></div></div><div class="personal-columns">${personalCard('Cette saison',seasonStats)}${personalCard('Toute l’histoire',lifeStats)}</div>`);}
+  function playerRankChart(id, season){
+    const games = [...season.games].sort((a,b)=>new Date(a.date)-new Date(b.date));
+    const steps = games.map((game,index)=>{
+      const rank = standingsFor(season,games.slice(0,index+1)).findIndex(player=>player.id===id)+1;
+      return {game,rank};
+    });
+    const ranked = steps.filter(step=>step.rank);
+    const heading = '<h4>Classement général · Cette saison</h4>';
+    if(!ranked.length) return '<section class="personal-card rank-history">'+heading+'<p class="sub">'+(games.length?'Aucune place officielle pour le moment.':'Aucune partie jouée cette saison.')+'</p></section>';
+    const width=560, left=36, right=548, top=18, bottom=154;
+    const maxRank=Math.max(2,...ranked.map(step=>step.rank));
+    const x=index=>steps.length===1?(left+right)/2:left+(right-left)*index/(steps.length-1);
+    const y=rank=>top+(bottom-top)*(rank-1)/(maxRank-1);
+    const ticks=[...new Set(Array.from({length:Math.min(5,maxRank)},(_,i)=>1+Math.round(i*(maxRank-1)/(Math.min(5,maxRank)-1))))];
+    const grid=ticks.map(rank=>`<line x1="${left}" y1="${y(rank)}" x2="${right}" y2="${y(rank)}"/><text x="0" y="${y(rank)+4}">#${rank}</text>`).join('');
+    let drawing='', segment=[];
+    function flush(){
+      if(!segment.length)return;
+      if(segment.length>1){
+        const [startX,startY]=segment[0];
+        let curve=`M ${startX} ${startY}`;
+        for(let i=1;i<segment.length;i++){
+          const [previousX,previousY]=segment[i-1];
+          const [nextX,nextY]=segment[i];
+          const midpoint=(previousX+nextX)/2;
+          curve+=` C ${midpoint} ${previousY}, ${midpoint} ${nextY}, ${nextX} ${nextY}`;
+        }
+        drawing+=`<path d="${curve} L ${segment.at(-1)[0]} ${bottom} L ${startX} ${bottom} Z" fill="url(#rank-fill)"/><path d="${curve}" class="rank-line"/>`;
+      }else drawing+=`<circle cx="${segment[0][0]}" cy="${segment[0][1]}" r="4" fill="currentColor"/>`;
+      segment=[];
+    }
+    steps.forEach((step,index)=>{if(step.rank)segment.push([x(index),y(step.rank)]);else flush();});
+    flush();
+    const label=(step,index)=>`Partie ${index+1} · ${new Date(step.game.date).toLocaleDateString('fr-FR')} · ${step.rank?'#'+step.rank:'Non classé'}`;
+    const labels=steps.map(label);
+    const points=steps.map((step,index)=>[x(index),step.rank?y(step.rank):null]);
+    const last=steps.length-1;
+    return `<section class="personal-card rank-history">${heading}
+      <output id="rank-history-readout">${esc(labels[last])}</output>
+      <div class="rank-plot">
+        <svg viewBox="0 0 ${width} 174" aria-hidden="true">
+          <defs><linearGradient id="rank-fill" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".19"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+          ${grid}${drawing}
+          <line id="rank-history-crosshair" class="rank-crosshair" x1="${points[last][0]}" x2="${points[last][0]}" y1="${top}" y2="${bottom}"/>
+          <circle id="rank-history-dot" cx="${points[last][0]}" cy="${points[last][1]??bottom}" r="${steps[last].rank?5:0}" fill="currentColor"/>
+        </svg>
+        <input type="range" min="0" max="${last}" value="${last}" aria-label="Partie de la saison" aria-valuetext="${esc(labels[last])}" data-labels="${esc(JSON.stringify(labels))}" data-points="${esc(JSON.stringify(points))}" oninput="updateRankChart(this)">
+      </div>
+      <div class="rank-axis"><span>Partie 1</span><span>${last?'Partie '+steps.length:''}</span></div>
+    </section>`;
+  }
+
+  function updateRankChart(input){
+    const index=Number(input.value);
+    const label=JSON.parse(input.dataset.labels)[index];
+    const [x,y]=JSON.parse(input.dataset.points)[index];
+    const chart=input.closest('.rank-history');
+    chart.querySelector('output').textContent=label;
+    input.setAttribute('aria-valuetext',label);
+    const crosshair=chart.querySelector('.rank-crosshair');
+    crosshair.setAttribute('x1',x);
+    crosshair.setAttribute('x2',x);
+    const dot=chart.querySelector('circle[id]');
+    dot.setAttribute('cx',x);
+    dot.setAttribute('cy',y??154);
+    dot.setAttribute('r',y===null?0:5);
+  }
+
+  function openPlayerStats(id){const p=allPlayers().find(x=>x.id===id);if(!p)return;const playerStyle=p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase(),seasonStats=playerStats(id,activeSeason().games),lifeStats=playerStats(id,allGames()),perf=performance(p,activeSeason()).score;showModal(`<div class="profile-hero${playerStyle==='christophe'?' profile-hero-christophe':playerStyle==='jeremy'?' profile-hero-jeremy':playerStyle==='vero'?' profile-hero-vero':playerStyle==='doniphan'?' profile-hero-doniphan':playerStyle==='alexandre'?' profile-hero-alexandre':playerStyle==='johan'?' profile-hero-johan':playerStyle==='anthony'?' profile-hero-anthony':playerStyle==='marie'?' profile-hero-marie':playerStyle==='hassan'?' profile-hero-hassan':playerStyle==='nicolas'?' profile-hero-nicolas':playerStyle==='guillaume'?' profile-hero-guillaume':playerStyle==='helene'?' profile-hero-helene':playerStyle==='zidane'?' profile-hero-zidane':' '}"><button class="close" onclick="closeModal()">×</button><div class="profile-head"><div class="profile-avatar">${esc(p.avatar||'🎲')}</div><div><div class="profile-name">${esc(p.name)}</div></div></div><div class="profile-perf"><b>${perf.toFixed(1)}</b><span>PERF / 100<br>cette saison</span></div><div class="profile-quick"><div class="quick-stat"><b>${seasonStats.wins}</b><span>victoires</span></div><div class="quick-stat"><b>${seasonStats.winRate.toFixed(0)}%</b><span>de victoires</span></div><div class="quick-stat"><b>${seasonStats.perfects}</b><span>🎯 parfaits</span></div></div></div>${playerRankChart(id,activeSeason())}<div class="personal-columns">${personalCard('Cette saison',seasonStats)}${personalCard('Toute l’histoire',lifeStats)}</div>`);}
   function gamesHtml(){ const s=activeSeason(), games=[...s.games].sort((a,b)=>new Date(b.date)-new Date(a.date)), editable=s.status==='active'&&writerDb; return `<div class="section-head"><div><h3>Toutes les parties</h3><p class="sub">Chaque résultat est calculé automatiquement, sans ELO.</p></div>${s.status==='active'?'<button class="button" onclick="openGame()">+ Ajouter une partie</button>':''}</div>${games.length?`<div class="games">${games.map(g=>{const names=g.ranks.map(id=>s.players.find(p=>p.id===id)?.name||'Joueur').join(' · ');return `<article class="game"><div><b>${g.ranks.length} joueurs · ${dateTimeText(g.date)}</b><span>🏆 ${esc(names)}</span></div><div class="toolbar"><div class="tag">PERF calculée</div>${g.perfectWin?`<div class="tag">🎯 Vol parfait +${PERFECT_WIN_BONUS}</div>`:''}${editable?`<button class="tool danger" onclick="deleteGame('${g.id}')">Supprimer</button>`:''}</div></article>`}).join('')}</div>`:`<div class="empty">Pas encore de partie. Ajoute la première quand vous aurez fini de jouer.</div>`}`; }
   function seasonsHtml(){ const editing=activeSeason().status==='active'; return `<div class="section-head"><div><h3>Les saisons</h3><p class="sub">Une saison terminée reste visible, sans pouvoir être modifiée.</p></div><button class="button alt" onclick="openSeason()">+ Nouvelle saison</button></div><div class="panel">${data.seasons.map(s=>`<div class="season-card"><div><b>${esc(s.name)} ${s.status==='active'?'· en cours':'· archivée'}</b><span>${s.games.length} parties · ${s.players.length} joueurs</span></div><div class="toolbar">${s.id!==activeSeasonId?`<button class="tool" onclick="selectSeason('${s.id}')">Voir</button>`:''}${s.status==='active'?`<button class="tool danger" onclick="archiveSeason('${s.id}')">Clôturer</button>`:''}</div></div>`).join('')}</div>${editing?`<div class="section-head"><div><h3>Les joueurs</h3><p class="sub">Ajoute une personne avant ou après une soirée de jeu.</p></div><button class="button" onclick="openPlayer()">+ Ajouter un joueur</button></div>`:''}<div class="section-head"><div><h3>Importation de l’ancienne sauvegarde</h3><p class="sub">Elle transforme tes anciennes parties en PERF. Les nombres ELO sont ignorés.</p></div></div>${editing?`<div class="panel"><input type="file" id="legacyFile" accept="application/json"><p class="sub">Choisis le fichier <b>perudo_master_backup…json</b> que tu m’as donné.</p><button class="button" onclick="importLegacy()">Importer dans cette saison</button></div>`:''}`; }
   let cupCount=5, cupDice=[], cupVisible=false, cupMotion=false, cupLastShake=0, cupLastAcceleration=null, cupRolling=false;
