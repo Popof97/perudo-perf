@@ -335,7 +335,25 @@
   .game-score-table :last-child{text-align:right}
 </style>
 <style>
-  .christmas-lights,.christmas-trim{display:none}
+  .christmas-lights,.christmas-trim,.christmas-scene,.christmas-card-lights{display:none}
+  .christmas .christmas-scene{
+    display:block;
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+  }
+  .christmas-scene span{position:absolute;filter:drop-shadow(0 6px 12px #163c58aa)}
+  .christmas-tree{left:1vw;bottom:2vh;font-size:clamp(72px,13vw,230px)}
+  .christmas-gifts{left:2vw;bottom:1vh;font-size:clamp(24px,4vw,70px)}
+  .christmas-sleigh{right:1vw;top:15vh;font-size:clamp(28px,5vw,95px);transform:rotate(-9deg)}
+  .christmas .shell{position:relative;z-index:1}
+  @media(max-width:1380px){
+    .christmas .christmas-scene{position:relative;height:130px;margin-bottom:12px}
+    .christmas-tree{left:7%;bottom:4px;font-size:94px}
+    .christmas-gifts{left:20%;bottom:0;font-size:34px}
+    .christmas-sleigh{right:6%;top:20px;font-size:clamp(29px,7vw,68px)}
+  }
   .christmas .christmas-lights{display:flex;justify-content:space-around;gap:6px;border-top:2px solid #285743;margin-bottom:14px}
   .christmas-lights i{width:9px;height:13px;border-radius:4px 4px 60% 60%;background:#ffcf61;color:#ffcf61;box-shadow:0 2px 10px currentColor}
   .christmas-lights i:nth-child(3n+1){background:#ff717c;color:#ff717c}
@@ -346,6 +364,24 @@
   .christmas .christmas-trim{display:block;text-align:center;margin:10px 0;color:#ffe1a0;font-size:19px;letter-spacing:.28em}
   .christmas .section-head .button{background:#a82d42;box-shadow:0 3px 0 #711829}
   .christmas .metric{border-top:3px solid #d6a757}
+  .christmas :is(.ranking .player,.metric){
+    position:relative;
+    border-color:#c49a48;
+  }
+  .christmas :is(.ranking .player,.metric)>.christmas-card-lights{
+    display:block;
+    position:absolute;
+    inset:2px 10px;
+    pointer-events:none;
+    z-index:2;
+    background:
+      radial-gradient(circle at 5px 3px,#ff7181 0 2px,transparent 4px) top left/60px 6px repeat-x,
+      radial-gradient(circle at 25px 3px,#6de4a6 0 2px,transparent 4px) top left/60px 6px repeat-x,
+      radial-gradient(circle at 45px 3px,#ffd46b 0 2px,transparent 4px) top left/60px 6px repeat-x,
+      radial-gradient(circle at 15px 3px,#ffd46b 0 2px,transparent 4px) bottom left/60px 6px repeat-x,
+      radial-gradient(circle at 35px 3px,#ff7181 0 2px,transparent 4px) bottom left/60px 6px repeat-x,
+      radial-gradient(circle at 55px 3px,#6de4a6 0 2px,transparent 4px) bottom left/60px 6px repeat-x;
+  }
   @media(max-width:620px){.christmas-lights i:nth-child(even){display:none}}
 </style>
 <script>
@@ -356,6 +392,20 @@
       document.body.classList.toggle('christmas',date>='2026-12-01'&&date<'2027-01-05');
     }
     document.addEventListener('DOMContentLoaded',updateChristmasTheme);
+    document.addEventListener('DOMContentLoaded',()=>{
+      const app=document.getElementById('app');
+      function decorateCards(){
+        app.querySelectorAll('.ranking .player,.metric').forEach(card=>{
+          if(card.querySelector('.christmas-card-lights'))return;
+          const lights=document.createElement('span');
+          lights.className='christmas-card-lights';
+          lights.setAttribute('aria-hidden','true');
+          card.append(lights);
+        });
+      }
+      new MutationObserver(decorateCards).observe(app,{childList:true});
+      decorateCards();
+    });
     document.addEventListener('visibilitychange',updateChristmasTheme);
     setInterval(updateChristmasTheme,30000);
   })();
@@ -366,6 +416,11 @@
   <nav><button class="active" data-view="rank">Classement</button><button data-view="cup">🎲 Gobelet</button><button data-view="games">Parties</button><button data-view="stats">Statistiques</button><button data-view="seasons">Saisons</button></nav>
   <div class="christmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="christmas-trim" aria-hidden="true">❄️ 🎄 ✦ 🎁 ✦ 🎄 ❄️</div>
+  <div class="christmas-scene" aria-hidden="true">
+    <span class="christmas-tree">🎄</span>
+    <span class="christmas-gifts">🎁🎁🎁</span>
+    <span class="christmas-sleigh">🎅🛷🦌🦌</span>
+  </div>
   <main id="app"></main>
 </div>
 <div class="modal hidden" id="modal"><div class="modal-box" id="modalContent"></div></div>
