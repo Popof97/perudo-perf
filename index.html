@@ -349,9 +349,20 @@
   const sortedPlayers = (season=activeSeason()) => season.players.map(p=>({...p,...performance(p,season)})).sort((a,b)=>b.score-a.score || b.games-a.games || a.name.localeCompare(b.name));
   const dateText = (iso) => new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(iso));
   const dateTimeText = (iso) => new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(iso));
+  async function loadGameResults(){
+    const rows=[];
+    const pageSize=500;
+    for(let start=0;;start+=pageSize){
+      const {data,error}=await db.from('game_results').select('*')
+        .order('game_id').order('finish_position').range(start,start+pageSize-1);
+      if(error)return {error};
+      rows.push(...data);
+      if(data.length<pageSize)return {data:rows};
+    }
+  }
   async function loadData(){
     const [seasonResponse, playerResponse, rosterResponse, gameResponse, resultResponse] = await Promise.all([
-      db.from('seasons').select('*').order('created_at'), db.from('players').select('*'), db.from('season_players').select('*'), db.from('games').select('*'), db.from('game_results').select('*')
+      db.from('seasons').select('*').order('created_at'), db.from('players').select('*'), db.from('season_players').select('*'), db.from('games').select('*'), loadGameResults()
     ]);
     const error = [seasonResponse,playerResponse,rosterResponse,gameResponse,resultResponse].find(r=>r.error)?.error;
     if(error) throw error;
